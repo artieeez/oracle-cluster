@@ -70,18 +70,12 @@ resource "oci_artifacts_container_repository" "home" {
 }
 
 # code-factory images. artieeez/cf-ci-worker's deploy-main workflow pushes the server and the
-# dashboard. Each workflow's worker image (cf-worker-<workflow>) is built by its own repo:
-# artieeez/cf-dogfood-worker (cf-worker-dogfood), artieeez/pr-assistant-worker
-# (cf-worker-pr-assistant), artieeez/cf-sdd-worker (cf-worker-sdd) and artieeez/cf-ci-worker
-# (cf-worker-ci). artieeez/cf-playground-dashboard pushes cf-playground-dashboard.
+# dashboard; artieeez/cf-playground-dashboard pushes cf-playground-dashboard. Workers no longer
+# ship as images (they are bundled and loaded at runtime), so there are no cf-worker-* repos.
 resource "oci_artifacts_container_repository" "code_factory" {
   for_each = toset([
     "cf-server",
     "cf-dashboard",
-    "cf-worker-dogfood",
-    "cf-worker-pr-assistant",
-    "cf-worker-sdd",
-    "cf-worker-ci",
     "cf-playground-dashboard",
   ])
 
