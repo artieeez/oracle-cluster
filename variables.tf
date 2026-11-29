@@ -80,7 +80,7 @@ variable "node_boot_volume_size_gbs" {
 }
 
 variable "cost_budget_amount" {
-  description = "Monthly cost budget amount in USD (tripwire)."
+  description = "Monthly cost budget amount (tripwire), in the tenancy's billing currency (BRL), not USD."
   type        = number
   default     = 1
 }
